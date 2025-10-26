@@ -1,0 +1,50 @@
+import xgboost as xgb
+from sklearn.metrics import accuracy_score, roc_auc_score, classification_report
+import optuna
+import optuna.visualization as vis
+import mlflow
+import mlflow.xgboost
+import matplotlib.pyplot as plt
+
+def train_model(X_train, y_train, X_val, y_val, params):
+    model = xgb.XGBClassifier(**params)
+    model.fit(X_train, y_train)
+    return model
+
+def evaluate_model(model, X_test, y_test):
+    y_pred = model.predict(X_test)
+    y_proba = model.predict_proba(X_test)[:, 1]
+    
+    accuracy = accuracy_score(y_test, y_pred)
+    auc = roc_auc_score(y_test, y_proba)
+    
+    return accuracy, auc, y_pred, y_proba
+
+def optimize_hyperparameters(X_train, y_train, X_val, y_val, n_trials=10):
+    def objective(trial):
+        params = {
+            'n_estimators': trial.suggest_int('n_estimators', 50, 150),
+            'max_depth': trial.suggest_int('max_depth', 3, 6),
+            'learning_rate': trial.suggest_float('learning_rate', 0.05, 0.2),
+            'subsample': trial.suggest_float('subsample', 0.7, 1.0),
+            'colsample_bytree': trial.suggest_float('colsample_bytree', 0.7, 1.0)
+        }
+        
+        model = train_model(X_train, y_train, X_val, y_val, params)
+        accuracy, auc, _, _ = evaluate_model(model, X_val, y_val)
+        
+        return auc
+    
+    study = optuna.create_study(direction='maximize')
+    study.optimize(objective, n_trials=n_trials)
+    
+    fig1 = vis.plot_parallel_coordinate(study)
+    fig1.write_image("optuna_parallel_coordinates.png")
+    
+    fig2 = vis.plot_optimization_history(study)
+    fig2.write_image("optuna_optimization_history.png")
+    
+    mlflow.log_artifact("optuna_parallel_coordinates.png")
+    mlflow.log_artifact("optuna_optimization_history.png")
+    
+    return study.best_params, study.best_value
