@@ -1,0 +1,15 @@
+artifact_uri: file:///C:/Users/oamir/Desktop/MLOps/HW_2_Amir/mlruns/958313207264557927/a425bb4a10504b7d8c688ebe9e35170e/artifacts
+end_time: 1761498267626
+entry_point_name: ''
+experiment_id: '958313207264557927'
+lifecycle_stage: active
+run_id: a425bb4a10504b7d8c688ebe9e35170e
+run_name: main_experiment
+run_uuid: a425bb4a10504b7d8c688ebe9e35170e
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1761498255892
+status: 3
+tags: []
+user_id: oamir

@@ -1,20 +1,20 @@
 # MLOps Homework Project
 
 ## Описание проекта
-Учебный проект по интеграции MLOps инструментов с использованием Optuna для оптимизации гиперпараметров и MLFlow для трекинга экспериментов.
+Проект по интеграции MLOps инструментов с использованием Optuna для оптимизации гиперпараметров и MLFlow для трекинга экспериментов.
 
 ## Структура проекта
 ```
 ├── preprocessing/
-│   └── data_preprocessing.py    # Подготовка и обработка данных
+│   └── data_preprocessing.py    
 ├── model/
-│   └── model_training.py        # Обучение модели и оптимизация
+│   └── model_training.py       
 ├── utils/
-│   └── visualization.py         # Визуализация и анализ результатов
-├── main.py                      # Основной пайплайн
-├── deployment_mlflow.py         # Деплой модели в MLFlow Registry
-├── requirements.txt             # Зависимости
-└── README.md                    # Документация
+│   └── visualization.py        
+├── main.py              
+├── deployment_mlflow.py       
+├── requirements.txt        
+└── README.md               
 ```
 
 ## Установка и запуск
@@ -36,42 +36,8 @@ python deployment_mlflow.py
 
 ### 4. Просмотр результатов в MLFlow UI
 ```bash
-mlflow ui
+# для Windows 
+python -c "import mlflow; from mlflow.server import app; app.run(host='localhost', port=5000)"
+
 ```
 Откройте http://localhost:5000 в браузере
-
-## Функциональность
-
-### Подготовка данных (preprocessing/)
-- Генерация синтетических данных для классификации
-- Стандартизация признаков
-- Feature engineering (сумма, среднее, максимум групп признаков)
-- Разделение на train/test/validation
-
-### Обучение модели (model/)
-- XGBoost классификатор
-- Оптимизация гиперпараметров с Optuna
-- Валидация модели
-
-### Анализ результатов (utils/)
-- ROC-кривая
-- Confusion Matrix
-- Feature Importance
-- SHAP анализ
-- JSON отчет с метриками
-
-### MLFlow интеграция
-- Логирование параметров и метрик
-- Сохранение модели и артефактов
-- Регистрация модели в Registry
-- Теги и описания экспериментов
-
-## Результаты
-После запуска будут созданы:
-- Папка `mlruns/` с логами MLFlow
-- Папка `mlartifacts/` с артефактами
-- Графики: roc_curve.png, confusion_matrix.png, feature_importance.png, shap_summary.png
-- Отчет: report.json
-
-## Воспроизводимость
-Все эксперименты воспроизводимы благодаря фиксированным random_state и сохранению всех параметров в MLFlow.

@@ -1,0 +1,13 @@
+aliases: []
+creation_timestamp: 1761499258013
+current_stage: None
+description: null
+last_updated_timestamp: 1761499258013
+name: best_xgboost_model
+run_id: b136007daedb426289dff2743a9c7648
+run_link: null
+source: file:///C:/Users/oamir/Desktop/MLOps/HW_2_Amir/mlruns/958313207264557927/b136007daedb426289dff2743a9c7648/artifacts/model
+status: READY
+status_message: null
+user_id: null
+version: 2

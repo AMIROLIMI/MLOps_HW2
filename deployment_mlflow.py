@@ -56,6 +56,8 @@ def deploy_model():
             learning_rate=0.1,
             subsample=0.8,
             colsample_bytree=0.8,
+            tree_method='gpu_hist',
+            gpu_id=0,
             random_state=42
         )
         
